@@ -2,9 +2,9 @@ import destinationBg from '../../assets/images/Hero Section Bg 3.png'
 import heroOne from '../../assets/images/Hero Section Bg 1.png'
 import heroTwo from '../../assets/images/Hero Section Bg 2.png'
 import heroThree from '../../assets/images/Hero Section Bg 3.png'
-import heroFour from '../../assets/images/Hero Section Bg 4.jpg'
-import heroFive from '../../assets/images/Hero Section Bg 5.jpg'
-import travelImage from '../../assets/images/Image.jpg'
+import heroFour from '../../assets/images/Hero Section Bg 4.optimized.webp'
+import heroFive from '../../assets/images/Hero Section Bg 5.optimized.webp'
+import travelImage from '../../assets/images/Image.optimized.webp'
 
 export const blogPosts = [
   {

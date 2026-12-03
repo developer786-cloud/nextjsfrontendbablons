@@ -5,7 +5,7 @@ const ImageLightbox = ({ images = [], index = 0, onClose }) => {
   if (!image) return null
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/90 p-4" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/90 p-4" role="dialog" aria-modal="true" aria-label={image.alt || image.caption || 'Gallery image'}>
       <button type="button" onClick={onClose} className="absolute right-4 top-4 rounded-lg bg-white px-4 py-2 text-sm font-black text-slate-950">
         Close
       </button>

@@ -23,7 +23,7 @@ import { MdEmail } from 'react-icons/md'
 import { ROUTES } from '../../constants/routes'
 import { COMPANY_CONTACT, COMPANY_SOCIALS } from '../../constants/companyContact'
 import bablonsLogo from '../../assets/logos/Bablons Logo.png'
-import footerBg from '../../assets/images/Hero Section Bg 5.jpg'
+import footerBg from '../../assets/images/Hero Section Bg 5.optimized.webp'
 import { getImageUrl } from '../../utils/imageUrl'
 
 const footerLinks = {

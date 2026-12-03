@@ -18,7 +18,7 @@ const GoogleMap = ({ contactDetails = {} }) => {
         <p className="mt-3 text-sm leading-6 text-dark-600">{contactDetails.address}</p>
         <p className="mt-3 flex items-center gap-2 text-sm font-bold text-dark-800">
           4.9
-          <span className="flex gap-0.5 text-accent-500" aria-label="4.9 star rating">
+          <span className="flex gap-0.5 text-accent-500" role="img" aria-label="4.9 star rating">
             {[1, 2, 3, 4, 5].map((star) => (
               <FaStar key={star} className="h-3.5 w-3.5" />
             ))}

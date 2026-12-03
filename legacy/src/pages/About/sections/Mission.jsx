@@ -1,5 +1,5 @@
 import { FaBriefcase, FaCheckCircle, FaGlobeAsia, FaHotel, FaPassport, FaRoute, FaShieldAlt } from 'react-icons/fa'
-import missionBg from '../../../assets/images/testimonialsectionbg.jpg'
+import missionBg from '../../../assets/images/testimonialsectionbg.optimized.webp'
 import { getImageUrl } from '../../../utils/imageUrl'
 
 const values = [

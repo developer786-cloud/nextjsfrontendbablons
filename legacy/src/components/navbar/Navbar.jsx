@@ -333,6 +333,7 @@ const Navbar = () => {
           id="mobile-nav-panel"
           className={`fixed inset-0 z-[1001] lg:hidden ${isMobileMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
           aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
         >
           <button
             type="button"

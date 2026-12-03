@@ -1,5 +1,5 @@
 import { FaQuoteLeft, FaStar, FaUserCheck } from 'react-icons/fa'
-import testimonialBg from '../../../assets/images/testimonialsectionbg.jpg'
+import testimonialBg from '../../../assets/images/testimonialsectionbg.optimized.webp'
 import { getImageUrl } from '../../../utils/imageUrl'
 
 const testimonials = [

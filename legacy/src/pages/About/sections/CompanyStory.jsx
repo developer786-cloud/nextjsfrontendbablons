@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaArrowRight, FaGlobeAsia, FaHeadset, FaPlaneDeparture, FaShieldAlt, FaStar } from 'react-icons/fa'
 import { ROUTES } from '../../../constants/routes'
-import heroBg from '../../../assets/images/Hero Section Bg 5.jpg'
+import heroBg from '../../../assets/images/Hero Section Bg 5.optimized.webp'
 import storyImage from '../../../assets/images/about page image.jpg'
 import { getImageUrl } from '../../../utils/imageUrl'
 

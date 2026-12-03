@@ -10,7 +10,7 @@ import {
   FaTags,
 } from 'react-icons/fa'
 import { ROUTES } from '../../../constants/routes'
-import whyChooseBg from '../../../assets/images/Image.jpg'
+import whyChooseBg from '../../../assets/images/Image.optimized.webp'
 import { getImageUrl } from '../../../utils/imageUrl'
 
 const stats = [

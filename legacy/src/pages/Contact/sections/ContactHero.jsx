@@ -1,5 +1,5 @@
 import { FaAward, FaHeadset, FaPlaneDeparture, FaShieldAlt } from 'react-icons/fa'
-import heroBg from '../../../assets/images/Hero Section Bg 4.jpg'
+import heroBg from '../../../assets/images/Hero Section Bg 4.optimized.webp'
 import { getImageUrl } from '../../../utils/imageUrl'
 
 const heroHighlights = [

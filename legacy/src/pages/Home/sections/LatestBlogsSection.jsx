@@ -16,12 +16,12 @@ import { ROUTES } from '../../../constants/routes'
 import { getImageUrl } from '../../../utils/imageUrl'
 import { blogPosts as localBlogPosts } from '../../Blogs/blogData'
 import { blogService } from '../../../services/blogService'
-import fallbackOne from '../../../assets/images/Hero Banner 1.png'
-import fallbackTwo from '../../../assets/images/Hero Banner 2.png'
-import fallbackThree from '../../../assets/images/Hero Banner 3.jpg'
-import fallbackFour from '../../../assets/images/Hero Section Bg 4.jpg'
-import fallbackFive from '../../../assets/images/Image.jpg'
-import fallbackSix from '../../../assets/images/Hero Section Bg 5.jpg'
+import fallbackOne from '../../../assets/images/Hero Banner 1.optimized.webp'
+import fallbackTwo from '../../../assets/images/Hero Banner 2.optimized.webp'
+import fallbackThree from '../../../assets/images/Hero Banner 3.optimized.webp'
+import fallbackFour from '../../../assets/images/Hero Section Bg 4.optimized.webp'
+import fallbackFive from '../../../assets/images/Image.optimized.webp'
+import fallbackSix from '../../../assets/images/Hero Section Bg 5.optimized.webp'
 
 const insights = [
   { icon: FaCalendarCheck, value: 'Monthly', label: 'Fresh updates' },
@@ -50,6 +50,8 @@ const LatestBlogsSection = ({ initialBlogs = [] }) => {
   const [liveBlogs, setLiveBlogs] = useState(null)
 
   useEffect(() => {
+    if (initialBlogs.length) return undefined
+
     let mounted = true
     blogService.getBlogs({ limit: 12 })
       .then((data) => {
@@ -57,7 +59,7 @@ const LatestBlogsSection = ({ initialBlogs = [] }) => {
       })
       .catch(() => {})
     return () => { mounted = false }
-  }, [])
+  }, [initialBlogs.length])
 
   const sourcePosts = liveBlogs === null ? (initialBlogs.length ? initialBlogs : localBlogPosts) : (liveBlogs.length ? liveBlogs : localBlogPosts)
   const blogPosts = sourcePosts.map((post, index) => ({

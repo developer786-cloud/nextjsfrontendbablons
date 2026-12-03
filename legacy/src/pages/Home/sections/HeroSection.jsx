@@ -78,7 +78,7 @@ const HeroSection = () => {
           </div>
 
           <div className="home-hero-rating mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm font-medium text-white/90">
-            <span className="flex gap-1 text-accent-300" aria-label="Rated 4.9 out of 5 stars">
+            <span className="flex gap-1 text-accent-300" role="img" aria-label="Rated 4.9 out of 5 stars">
               {[1, 2, 3, 4, 5].map((star) => <FaStar key={star} aria-hidden="true" />)}
             </span>
             <span><strong className="text-white">4.9/5</strong> Rated by 5,000+ Happy Travelers</span>

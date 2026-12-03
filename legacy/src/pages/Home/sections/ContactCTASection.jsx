@@ -20,7 +20,7 @@ import {
   FaUser,
   FaWhatsapp,
 } from 'react-icons/fa'
-import ctaBg from '../../../assets/images/Hero Section Bg 5.jpg'
+import ctaBg from '../../../assets/images/Hero Section Bg 5.optimized.webp'
 import { getImageUrl } from '../../../utils/imageUrl'
 import { COMPANY_CONTACT } from '../../../constants/companyContact'
 import { contactService } from '../../../services/contactService'
@@ -357,7 +357,7 @@ const ContactCTASection = () => {
                       </div>
                       <div className="mt-2 flex items-center justify-center gap-1 text-sm text-white/70">
                         <span>{source.score}</span>
-                        <span className="flex gap-0.5 text-accent-400" aria-label="5 star rating">
+                        <span className="flex gap-0.5 text-accent-400" role="img" aria-label="5 star rating">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <FaStar key={star} className="h-3 w-3" />
                           ))}
@@ -399,6 +399,7 @@ const ContactCTASection = () => {
                     <Icon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-accent-300" />
                     {isSelect ? (
                       <>
+                        <span className="sr-only">{field.placeholder}</span>
                         <select
                           name={field.id}
                           value={formData[field.id]}
@@ -553,6 +554,7 @@ const ContactCTASection = () => {
                     <Icon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-accent-300" />
                     {isSelect ? (
                       <>
+                        <span className="sr-only">{field.placeholder}</span>
                         <select
                           name={field.id}
                           value={planFormData[field.id]}

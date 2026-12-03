@@ -17,7 +17,7 @@ const SocialLinks = () => {
         <div className="flex justify-center text-accent-400">
           <FaUsers className="h-14 w-14" />
         </div>
-        <div className="mt-2 flex justify-center gap-1 text-accent-400" aria-label="5 star rating">
+        <div className="mt-2 flex justify-center gap-1 text-accent-400" role="img" aria-label="5 star rating">
           {[1, 2, 3].map((star) => (
             <FaStar key={star} className="h-4 w-4" />
           ))}

@@ -47,7 +47,7 @@ const SearchPackagesSection = ({ className = '', trustItems = [] }) => {
                 placeholder="Any Destination"
                 value={searchParams.destination}
                 onChange={(event) => setSearchParams({ ...searchParams, destination: event.target.value })}
-                className="mt-1 w-full bg-transparent text-[0.95rem] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                className="mt-1 w-full bg-transparent text-[0.95rem] font-semibold text-slate-900 outline-none placeholder:text-slate-500"
               />
             </span>
             <span className="sr-only">Enter a destination</span>

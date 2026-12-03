@@ -333,6 +333,8 @@ const PopularDestinationsSection = ({ initialDestinations = null }) => {
   const [backendCountries, setBackendCountries] = useState(() => normalizeCountries(initialDestinations || []))
 
   useEffect(() => {
+    if (initialDestinations?.length) return undefined
+
     let mounted = true
 
     destinationService.groups({ active: true })

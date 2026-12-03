@@ -239,8 +239,11 @@ const FeaturedPackagesSection = ({ initialPackages = null }) => {
   const [livePackages, setLivePackages] = useState(initialPackages || [])
   const [packageRailPaused, setPackageRailPaused] = useState(false)
   const packageRailRef = useRef(null)
+  const packageRailMetrics = useRef({ clientWidth: 0, scrollWidth: 0 })
 
   useEffect(() => {
+    if (initialPackages?.length) return undefined
+
     let mounted = true
 
     packageService.list({ limit: 12, featured: true })
@@ -267,19 +270,35 @@ const FeaturedPackagesSection = ({ initialPackages = null }) => {
     const rail = packageRailRef.current
     if (!rail) return
 
-    const isAtEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 12
+    const { clientWidth, scrollWidth } = packageRailMetrics.current
+    const isAtEnd = scrollWidth > clientWidth && rail.scrollLeft + clientWidth >= scrollWidth - 12
     if (direction > 0 && isAtEnd) {
       rail.scrollTo({ left: 0, behavior: 'smooth' })
       return
     }
 
-    rail.scrollBy({ left: direction * Math.min(380, rail.clientWidth * 0.9), behavior: 'smooth' })
+    rail.scrollBy({ left: direction * Math.min(380, (clientWidth || 420) * 0.9), behavior: 'smooth' })
   }
+
+  useEffect(() => {
+    const rail = packageRailRef.current
+    if (!rail) return undefined
+
+    const updateMetrics = () => {
+      packageRailMetrics.current = { clientWidth: rail.clientWidth, scrollWidth: rail.scrollWidth }
+    }
+    updateMetrics()
+    const observer = new ResizeObserver(updateMetrics)
+    observer.observe(rail)
+    return () => observer.disconnect()
+  }, [packageCards.length])
 
   useEffect(() => {
     if (packageRailPaused || packageCards.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    const timer = window.setInterval(() => scrollPackageRail(1), 4600)
+    const timer = window.setInterval(() => {
+      scrollPackageRail(1)
+    }, 4600)
     return () => window.clearInterval(timer)
   }, [packageCards.length, packageRailPaused])
 

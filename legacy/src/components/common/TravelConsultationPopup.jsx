@@ -18,7 +18,7 @@ import {
 } from 'react-icons/fa'
 
 import logo from '../../assets/logos/Bablons Logo.png'
-import popupImage from '../../assets/images/Hero Banner 1.png'
+import popupImage from '../../assets/images/Hero Banner 1.optimized.webp'
 import { getImageUrl } from '../../utils/imageUrl'
 import { COMPANY_CONTACT } from '../../constants/companyContact'
 import { ROUTES } from '../../constants/routes'
