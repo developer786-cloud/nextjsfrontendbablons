@@ -32,6 +32,7 @@ import {
 
 import { ROUTES } from '../../constants/routes'
 import { COMPANY_CONTACT, COMPANY_SOCIALS } from '../../constants/companyContact'
+import { destinationService } from '../../services/destinationService'
 import bablonsLogo from '../../assets/logos/Bablons Logo.png'
 import { getImageUrl } from '../../utils/imageUrl'
 
@@ -87,7 +88,7 @@ const navLinks = [
     ],
   },
   { name: 'Blogs', path: ROUTES.BLOGS, icon: FaPen },
-  { name: 'Travel News ', path: ROUTES.NEWS, icon: FaNewspaper },
+  { name: 'Travel News', path: ROUTES.NEWS, icon: FaNewspaper },
   {
     name: 'Contact Us',
     path: ROUTES.CONTACT,
@@ -149,6 +150,41 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [openMobileGroup, setOpenMobileGroup] = useState('Destinations')
   const [hasScrolled, setHasScrolled] = useState(false)
+  const [destinationCountries, setDestinationCountries] = useState(null)
+
+  const navigationLinks = navLinks.map((link) => {
+    if (link.name !== 'Destinations' || !destinationCountries) return link
+
+    return {
+      ...link,
+      children: [
+        ...destinationCountries.map((country) => ({
+          name: country.name,
+          path: `${ROUTES.DESTINATIONS}/country/${country.slug}`,
+          icon: FaMapMarkerAlt,
+        })),
+        { name: 'All Destinations', path: ROUTES.DESTINATIONS, icon: FaGlobeAsia },
+      ],
+    }
+  })
+
+  useEffect(() => {
+    let mounted = true
+
+    destinationService.groups({ active: true })
+      .then((data) => {
+        if (!mounted) return
+        const countries = data?.countries || data?.destinations || data?.items || []
+        setDestinationCountries(countries.filter((country) => country?.name && country?.slug))
+      })
+      .catch(() => {
+        // Keep the built-in country links available if the destination API is offline.
+      })
+
+    return () => {
+      mounted = false
+    }
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : ''
@@ -166,19 +202,19 @@ const Navbar = () => {
   }, [])
 
   return (
-    <header className={`site-header fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${hasScrolled ? 'shadow-[0_14px_38px_rgba(16,39,36,0.12)]' : ''}`}>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 bg-white text-dark-900 transition-shadow duration-300 ${hasScrolled ? 'shadow-[0_14px_38px_rgba(16,39,36,0.14)]' : ''}`}>
       <div className="hidden lg:block">
-        <div className="w-full border-b border-sand-200 bg-white">
-          <div className="mx-auto flex h-12 w-full max-w-[1500px] items-center justify-between px-5 text-[0.82rem] font-bold text-dark-900 xl:px-7 2xl:px-8">
+        <div className="site-header-row site-header-topbar w-full border-b border-primary-800 bg-primary-900">
+          <div className="mx-auto flex h-11 w-full max-w-[1500px] items-center justify-between px-5 text-[0.78rem] font-semibold text-white/80 xl:px-7 2xl:px-8">
             <div className="flex min-w-0 items-center gap-6 xl:gap-9">
               {utilityItems.map((item, index) => {
                 const Icon = item.icon
 
                 return (
                   <div key={item.label} className="flex items-center gap-3">
-                    {index > 0 ? <span className="hidden h-5 w-px bg-dark-900/25 xl:block" aria-hidden="true" /> : null}
+                    {index > 0 ? <span className="hidden h-5 w-px bg-white/20 xl:block" aria-hidden="true" /> : null}
                     <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
-                      <Icon className="h-3.5 w-3.5 text-primary-900" />
+                      <Icon className="h-3.5 w-3.5 text-accent-300" />
                       {item.label}
                     </span>
                   </div>
@@ -187,11 +223,11 @@ const Navbar = () => {
             </div>
 
             <div className="flex shrink-0 items-center gap-3.5">
-              <span className="font-semibold text-dark-800">Follow Us:</span>
+              <span className="font-semibold text-white/65">Follow us</span>
               {socialLinks.map((link) => {
                 const Icon = link.icon
                 return (
-                  <a key={link.name} href={link.url} target="_blank" rel="noreferrer" aria-label={link.name} className="text-dark-900 transition hover:text-secondary-600">
+                  <a key={link.name} href={link.url} target="_blank" rel="noreferrer" aria-label={link.name} className="text-white/75 transition hover:text-accent-300">
                     <Icon className="h-3.5 w-3.5" />
                   </a>
                 )
@@ -204,43 +240,61 @@ const Navbar = () => {
       <nav aria-label="Main navigation">
         <div className="w-full border-b border-sand-200 bg-white">
           <div className="site-header-inner mx-auto flex w-full max-w-[1500px] items-center justify-between gap-3 px-4 text-dark-900 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,2.15fr)_minmax(190px,0.58fr)] lg:px-5 xl:grid-cols-[minmax(280px,0.82fr)_minmax(0,2.1fr)_minmax(220px,0.68fr)] xl:px-7 2xl:px-8">
-            <Link to={ROUTES.HOME} className="group flex min-w-0 shrink-0 items-center gap-3 lg:gap-3.5" aria-label="Bablons Travel home">
-              <span className="site-logo-frame transition group-hover:-translate-y-0.5">
-                <img src={getImageUrl(bablonsLogo)} alt="Bablons Travel" className="site-logo-img" />
+            <Link to={ROUTES.HOME} className="group flex min-w-0 shrink-0 items-center rounded-2xl outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-500" aria-label="Bablons Travel home">
+              <span className="site-logo-frame transition duration-200 group-hover:scale-[1.02]">
+                <img src={getImageUrl(bablonsLogo)} alt="Bablons Travels and Entertainments" className="site-logo-img" />
               </span>
-              <span className="hidden leading-tight sm:block">
-                <span className="block font-display text-[1.22rem] font-bold text-dark-900 xl:text-[1.34rem]">Bablons Travel</span>
-                <span className="mt-0.5 block text-[0.58rem] font-extrabold uppercase tracking-[0.22em] text-secondary-500 xl:text-[0.62rem]">
-                  & Entertainments
-                </span>
-              </span>
+             
             </Link>
 
             <div className="hidden min-w-0 items-center justify-center gap-1 lg:flex xl:gap-1.5">
-              {navLinks.map((link) => {
+              {navigationLinks.map((link) => {
                 const Icon = link.icon
 
                 return (
-                  <NavLink
-                    key={link.path}
-                    to={link.path}
-                    end={link.path === ROUTES.HOME}
-                    className={({ isActive }) =>
-                      `group/nav relative flex min-w-[4.75rem] flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-center text-[0.66rem] font-extrabold uppercase tracking-[0.04em] transition hover:bg-sand-50 xl:min-w-[5.75rem] xl:px-2 xl:text-[0.72rem] ${isActive ? 'text-secondary-600' : 'text-dark-900 hover:text-secondary-600'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <Icon className={`h-3.5 w-3.5 transition xl:h-4 xl:w-4 ${isActive ? 'text-secondary-600' : 'text-dark-900 group-hover/nav:text-secondary-600'}`} />
-                        <span className="inline-flex items-center gap-1">
-                          {link.name}
-                          {link.hasDropdown ? <span className="text-[0.85rem] leading-none">⌄</span> : null}
-                        </span>
-                        <span className={`absolute bottom-1 h-0.5 w-7 rounded-full bg-secondary-500 transition xl:w-8 ${isActive ? 'opacity-100' : 'opacity-0 group-hover/nav:opacity-70'}`} />
-                      </>
-                    )}
-                  </NavLink>
+                  <div key={link.path} className={`relative ${link.children?.length ? 'group/navmenu' : ''}`}>
+                    <NavLink
+                      to={link.path}
+                      end={link.path === ROUTES.HOME}
+                      className={({ isActive }) =>
+                        `site-nav-link group/nav relative flex min-w-0 items-center justify-center gap-1 rounded-full px-2 py-2.5 text-center text-[0.68rem] font-bold tracking-[0.01em] transition hover:bg-sand-50 xl:px-2.5 xl:text-[0.72rem] ${isActive ? 'bg-primary-50 text-primary-900' : 'text-dark-800 hover:text-secondary-700'
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <Icon className="h-3.5 w-3.5 shrink-0 text-primary-700 transition-colors group-hover/nav:text-secondary-600" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                            {link.name}
+                            {link.children?.length ? <FaChevronDown className="h-3 w-3 text-dark-500 transition-transform group-hover/nav:translate-y-0.5" aria-hidden="true" /> : null}
+                          </span>
+                          <span className={`absolute bottom-1 h-0.5 w-7 rounded-full bg-secondary-500 transition xl:w-8 ${isActive ? 'opacity-100' : 'opacity-0 group-hover/nav:opacity-70'}`} />
+                        </>
+                      )}
+                    </NavLink>
+                    {link.children?.length ? (
+                      <div className="invisible absolute left-0 top-full z-50 w-60 translate-y-1 pt-2 opacity-0 transition duration-150 group-hover/navmenu:visible group-hover/navmenu:translate-y-0 group-hover/navmenu:opacity-100 group-focus-within/navmenu:visible group-focus-within/navmenu:translate-y-0 group-focus-within/navmenu:opacity-100">
+                        <div className="rounded-2xl border border-sand-100 bg-white p-2 shadow-[0_20px_48px_rgba(16,39,36,0.18)]">
+                          {link.children.map((child) => {
+                            const ChildIcon = child.icon
+                            const childClass = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-dark-800 transition hover:bg-primary-50 hover:text-primary-900"
+
+                            return child.external ? (
+                              <a key={child.name} href={child.path} className={childClass}>
+                                <ChildIcon className="h-4 w-4 text-secondary-600" aria-hidden="true" />
+                                {child.name}
+                              </a>
+                            ) : (
+                              <Link key={child.name} to={child.path} className={childClass}>
+                                <ChildIcon className="h-4 w-4 text-secondary-600" aria-hidden="true" />
+                                {child.name}
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
                 )
               })}
             </div>
@@ -248,7 +302,7 @@ const Navbar = () => {
             <div className="hidden items-center justify-end gap-2.5 lg:flex xl:gap-3">
               <Link
                 to={ROUTES.TRIP_PLANNER}
-                className="inline-flex h-11 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-accent-300 to-secondary-500 px-5 text-xs font-extrabold uppercase tracking-[0.04em] text-dark-900 shadow-[0_12px_26px_rgba(217,111,58,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(217,111,58,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-500 xl:px-7 xl:text-sm"
+                className="relative z-10 inline-flex min-w-max shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-accent-300 to-secondary-500 px-5 py-3 text-xs font-extrabold uppercase tracking-[0.04em] text-dark-900 shadow-[0_12px_26px_rgba(217,111,58,0.32)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(217,111,58,0.42)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-500 xl:px-7 xl:text-sm"
               >
                 Plan My Trip
                 <FaArrowRight className="h-3.5 w-3.5" />
@@ -256,7 +310,7 @@ const Navbar = () => {
               <Link
                 to={ROUTES.PACKAGES}
                 aria-label="Search packages"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-dark-900/18 text-dark-900 transition hover:border-secondary-500 hover:bg-secondary-50 hover:text-secondary-600"
+                className="hidden h-11 w-11 items-center justify-center rounded-full border border-dark-900/15 text-dark-900 transition hover:border-secondary-500 hover:bg-secondary-50 hover:text-secondary-600 xl:inline-flex"
               >
                 <FaSearch className="h-4 w-4" />
               </Link>
@@ -291,14 +345,8 @@ const Navbar = () => {
             className={`absolute bottom-0 right-0 top-0 flex w-[min(92vw,420px)] flex-col overflow-hidden rounded-l-[1.45rem] bg-[radial-gradient(circle_at_20%_0%,rgba(28,120,184,0.4),transparent_35%),linear-gradient(155deg,#06223f_0%,#03182f_48%,#052f55_100%)] text-white shadow-[-22px_0_44px_rgba(0,0,0,0.28)] transition-transform duration-300 ease-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-              <Link to={ROUTES.HOME} onClick={() => setIsMobileMenuOpen(false)} className="flex min-w-0 items-center gap-3" aria-label="Bablons Travel home">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-lg shadow-black/15">
-                  <img src={getImageUrl(bablonsLogo)} alt="Bablons Travel" className="h-12 w-12 object-contain" />
-                </span>
-                <span className="min-w-0 leading-tight">
-                  <span className="block font-display text-2xl font-bold text-white">Bablons</span>
-                  <span className="block text-[0.62rem] font-black uppercase tracking-[0.34em] text-white/72">Travel</span>
-                </span>
+              <Link to={ROUTES.HOME} onClick={() => setIsMobileMenuOpen(false)} className="flex min-w-0 items-center" aria-label="Bablons Travel home">
+                <img src={getImageUrl(bablonsLogo)} alt="Bablons Travels and Entertainments" className="h-14 w-48 rounded-lg bg-white object-contain p-1.5" />
               </Link>
               <button
                 type="button"
@@ -312,7 +360,7 @@ const Navbar = () => {
 
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
               <div className="grid gap-1">
-                {navLinks.map((link) => {
+                {navigationLinks.map((link) => {
                   const Icon = link.icon
                   const hasChildren = Boolean(link.children?.length)
                   const isOpen = openMobileGroup === link.name

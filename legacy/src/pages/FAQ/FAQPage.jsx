@@ -283,8 +283,8 @@ const FAQPage = () => {
                 Related travel pages
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
-                {config.relatedLinks.map((item) => (
-                  <li key={item.path}>
+                {config.relatedLinks.map((item, index) => (
+                  <li key={`${item.path}-${item.label}-${index}`}>
                     <Link to={item.path} className="text-gray-600 hover:text-[#0b3b35]">
                       {item.label}
                     </Link>

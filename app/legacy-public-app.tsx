@@ -10,6 +10,7 @@ import TravelConsultationPopup from "@/legacy/src/components/common/TravelConsul
 import HomePage from "@/legacy/src/pages/Home/HomePage";
 import DestinationsListPage from "@/legacy/src/pages/Destinations/DestinationsListPage";
 import DestinationDetailsPage from "@/legacy/src/pages/Destinations/DestinationDetailsPage";
+import CountryLandingPage from "@/legacy/src/pages/Destinations/CountryLandingPage";
 import PackagesListPage from "@/legacy/src/pages/Packages/PackagesListPage";
 import PackageDetailsPage from "@/legacy/src/pages/Packages/PackageDetailsPage";
 import BlogsListPage from "@/legacy/src/pages/Blogs/BlogsListPage";
@@ -30,6 +31,7 @@ const JsPage = (component: unknown) => component as ComponentType<Record<string,
 const HomePageView = JsPage(HomePage);
 const DestinationsListView = JsPage(DestinationsListPage);
 const DestinationDetailsView = JsPage(DestinationDetailsPage);
+const CountryLandingView = JsPage(CountryLandingPage);
 const PackagesListView = JsPage(PackagesListPage);
 const PackageDetailsView = JsPage(PackageDetailsPage);
 const BlogsListView = JsPage(BlogsListPage);
@@ -39,10 +41,13 @@ const SingleNewsView = JsPage(SingleNewsPage);
 const FaqView = JsPage(FAQPage);
 
 function PublicLayout({ children }: { children?: ReactNode }) {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
+
   return (
     <div className="flex min-h-screen flex-col bg-ivory">
       <Navbar />
-      <main id="main-content" className="app-main flex-1">{children || <Outlet />}</main>
+      <main id="main-content" className={`app-main flex-1 ${isHomePage ? "app-main-home" : ""}`}>{children || <Outlet />}</main>
       <Footer />
       <FloatingContactButtons />
       <MobileFooterActions />
@@ -79,6 +84,7 @@ function LegacyPublicRoutes({ initialPackages = [], initialPackage = null, initi
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePageView initialData={initialHome} />} />
           <Route path="/destinations" element={<DestinationsListView initialDestinations={initialDestinations} />} />
+          <Route path="/destinations/country/:countrySlug" element={<CountryLandingView />} />
           <Route path="/destinations/:slug" element={<DestinationDetailsView initialDestination={destinationForRoute} />} />
           <Route path="/destinations/:countrySlug/:citySlug" element={<DestinationDetailsView initialDestination={destinationForRoute} />} />
           <Route path="/packages" element={<PackagesListView initialPackages={initialPackages} />} />

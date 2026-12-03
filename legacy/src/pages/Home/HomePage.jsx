@@ -1,4 +1,5 @@
 import HeroSection from './sections/HeroSection'
+import TrustStatsBar from './sections/TrustStatsBar'
 import PopularDestinationsSection from './sections/PopularDestinationsSection'
 import RouteDivider from './sections/RouteDivider'
 import FeaturedPackagesSection from './sections/FeaturedPackagesSection'
@@ -14,6 +15,7 @@ const HomePage = ({ initialData = null }) => {
   return (
     <div className="w-full overflow-hidden bg-[#FAF8F4] text-dark-900">
       <HeroSection />
+      <TrustStatsBar />
       <PopularDestinationsSection initialDestinations={initialData?.destinations} />
       <RouteDivider />
       <FeaturedPackagesSection initialPackages={initialData?.packages} />

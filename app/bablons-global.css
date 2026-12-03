@@ -1,7 +1,6 @@
 /* Global Styles for Bablons Travel
    Design tokens: warm sand / terracotta / deep teal
    (see tailwind.config.js for primary/secondary/accent/dark/sand scales)
-
    ARCHITECTURE NOTE:
    This file previously fought Tailwind utility classes with !important on
    nearly every custom rule. That made the cascade unpredictable — a dev
@@ -338,10 +337,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 90px;
-    height: 90px;
-    min-width: 90px;
-    min-height: 90px;
+    width: 196px;
+    height: 80px;
+    min-width: 196px;
+    min-height: 80px;
     overflow: visible;
     border-radius: 0;
     background: transparent;
@@ -350,10 +349,10 @@
   }
 
   .site-logo-img {
-    width: 90px;
-    height: 90px;
-    max-width: 90px;
-    max-height: 90px;
+    width: 196px;
+    height: 80px;
+    max-width: 196px;
+    max-height: 80px;
     display: block;
     object-fit: contain;
   }
@@ -364,17 +363,17 @@
 
   @media (min-width: 1024px) {
     .site-logo-frame {
-      width: 90px;
-      height: 90px;
-      min-width: 90px;
-      min-height: 90px;
+      width: 196px;
+      height: 80px;
+      min-width: 196px;
+      min-height: 80px;
     }
 
     .site-logo-img {
-      width: 90px;
-      height: 90px;
-      max-width: 90px;
-      max-height: 90px;
+      width: 196px;
+      height: 80px;
+      max-width: 196px;
+      max-height: 80px;
     }
 
     .app-main {
@@ -394,8 +393,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(11, 31, 58, 0.88) 0%, rgba(11, 31, 58, 0.48) 44%, rgba(11, 31, 58, 0.08) 78%),
-      linear-gradient(180deg, rgba(5, 18, 38, 0.3) 0%, rgba(5, 18, 38, 0.02) 48%, rgba(5, 18, 38, 0.82) 100%);
+      linear-gradient(90deg, rgba(16, 39, 36, 0.06) 0%, rgba(16, 39, 36, 0.02) 52%, rgba(16, 39, 36, 0.05) 100%),
+      linear-gradient(180deg, rgba(16, 39, 36, 0.06) 0%, rgba(16, 39, 36, 0) 44%, rgba(16, 39, 36, 0.16) 100%);
     pointer-events: none;
   }
 
@@ -440,8 +439,8 @@
     color: #fff;
     font-size: 0.78rem;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-    background: rgba(11, 31, 58, 0.64);
-    border-color: rgba(232, 199, 106, 0.58);
+    background: rgba(16, 39, 36, 0.38);
+    border-color: rgba(231, 188, 96, 0.58);
     backdrop-filter: blur(20px);
     animation: fadeIn 0.6s ease-out 0.2s both;
   }
@@ -466,7 +465,7 @@
   .home-hero-title-accent {
     display: inline-block;
     white-space: nowrap;
-    background: linear-gradient(135deg, #ff9a55 0%, #f06c32 58%, #d94f20 100%);
+    background: linear-gradient(110deg, #f0d58b 0%, #e7bc60 48%, #f08b5e 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -837,7 +836,7 @@
     .home-hero-search {
       position: absolute;
       right: 0;
-      bottom: 0;
+      bottom: 1.25rem;
       left: 0;
       z-index: 30;
       margin: 0;
@@ -1002,17 +1001,17 @@
   }
 
   .site-logo-frame {
-    width: 62px;
-    height: 62px;
-    min-width: 62px;
-    min-height: 62px;
+    width: 184px;
+    height: 78px;
+    min-width: 184px;
+    min-height: 78px;
   }
 
   .site-logo-img {
-    width: 62px;
-    height: 62px;
-    max-width: 62px;
-    max-height: 62px;
+    width: 184px;
+    height: 78px;
+    max-width: 184px;
+    max-height: 78px;
   }
 
   .home-hero-inner {
@@ -1080,4 +1079,172 @@
 
 
 
+
+/* Home hero layout. */
+.app-main-home {
+  padding-top: 0;
+}
+
+.app-main-home .home-hero {
+  min-height: calc(100vh + 7rem);
+}
+
+.app-main-home .home-hero-inner {
+  min-height: calc(100vh + 7rem);
+  padding-top: calc(clamp(4rem, 7vw, 6.5rem) + var(--header-height-mobile));
+}
+
+.app-main-home .home-hero-copy {
+  max-width: 46rem;
+}
+
+@media (min-width: 1024px) {
+  .app-main-home .home-hero {
+    min-height: min(900px, calc(100vh + 8rem));
+  }
+
+  .app-main-home .home-hero-inner {
+    min-height: min(900px, calc(100vh + 8rem));
+    padding-top: calc(clamp(3.5rem, 4vw, 5rem) + var(--header-height-desktop));
+  }
+
+  .app-main-home .home-hero-search {
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-nav-height: 96px;
+  }
+
+  .site-header {
+    box-shadow: 0 8px 28px rgba(16, 39, 36, 0.07);
+  }
+
+  .site-header .site-header-topbar {
+    background: #102724;
+  }
+
+  .site-header .site-header-topbar > div {
+    width: 100%;
+    max-width: none;
+    height: 44px;
+    padding-right: clamp(1rem, 2vw, 2rem);
+    padding-left: clamp(1rem, 2vw, 2rem);
+  }
+
+  .site-header nav > div {
+    border-bottom: 0;
+  }
+
+  .site-header .site-header-inner {
+    width: 100%;
+    max-width: none;
+    height: 96px;
+    margin-top: 0;
+    padding-right: clamp(1rem, 2vw, 2rem);
+    padding-left: clamp(1rem, 2vw, 2rem);
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: inset 0 -1px 0 rgba(16, 39, 36, 0.08);
+    backdrop-filter: none;
+  }
+
+  .site-header .site-logo-frame {
+    width: 196px;
+    height: 88px;
+    min-width: 196px;
+    min-height: 88px;
+  }
+
+  .site-header .site-logo-img {
+    width: 196px;
+    height: 88px;
+    max-width: 196px;
+    max-height: 88px;
+  }
+
+  .site-header .site-nav-link {
+    min-width: 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.55rem;
+    border-radius: 0.75rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+
+  .site-header .site-nav-link > svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: 0 0 auto;
+  }
+
+  .site-header .site-nav-link > span:last-child {
+    bottom: 0.15rem;
+  }
+
+  .site-header nav > div > .site-header-inner {
+    column-gap: clamp(0.75rem, 2vw, 2rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero .home-hero-no-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero-no-card .home-hero-copy {
+    width: min(100%, 68rem);
+    max-width: 68rem;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .home-hero-no-card .home-hero-badge {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .home-hero-no-card .home-hero-text {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .home-hero-no-card .home-hero-benefits,
+  .home-hero-no-card .home-hero-actions,
+  .home-hero-no-card .home-hero-rating {
+    justify-content: center;
+  }
+
+  .home-hero-no-card .home-hero-rating {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main-home .home-hero {
+    min-height: 0;
+  }
+
+  .app-main-home .home-hero-inner {
+    min-height: 0;
+    padding-top: calc(var(--header-height-mobile) + 1.25rem);
+    padding-bottom: 6.5rem;
+  }
+
+  .app-main-home .home-hero-title {
+    font-size: clamp(2.3rem, 9.5vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .app-main-home .home-hero-search {
+    padding-bottom: 1.5rem;
+  }
+}
 
