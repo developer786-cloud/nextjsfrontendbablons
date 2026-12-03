@@ -22,14 +22,14 @@ const trustItems = [
   { icon: FaTags, title: 'Best Price', label: 'Guarantee' },
 ]
 
-const heroBackgroundVideo = 'https://res.cloudinary.com/docgnkjn9/video/upload/v1796204855/WebSite_Background_vx6jrt.mp4'
+const heroBackgroundVideo = 'https://res.cloudinary.com/docgnkjn9/video/upload/q_auto:eco,vc_h264,ac_aac,f_mp4/v1796204855/WebSite_Background_vx6jrt.mp4'
 
 const HeroSection = () => {
   return (
     <section className="home-hero relative isolate min-h-[46rem] overflow-hidden bg-primary-900 text-white sm:min-h-[50rem]">
       <div className="home-hero-media absolute inset-0 overflow-hidden" aria-hidden="true">
         <video
-          className="h-full w-full object-cover object-center"
+          className="home-hero-bg-image h-full w-full object-cover object-center"
           autoPlay
           muted
           loop
@@ -51,7 +51,7 @@ const HeroSection = () => {
             <span>International holidays from India</span>
           </div>
 
-          <h1 className="home-hero-title max-w-full font-display text-[clamp(2.3rem,9.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[clamp(3rem,8vw,6rem)] sm:leading-[0.98] sm:tracking-[-0.045em]">
+          <h1 className="home-hero-title max-w-full font-display text-[clamp(2.3rem,9.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em] drop-shadow-[0_3px_20px_rgba(0,0,0,0.42)] sm:text-[clamp(3rem,8vw,6rem)] sm:leading-[0.98] sm:tracking-[-0.045em]">
             <span className="home-hero-title-line block">Creating Memories</span>
             <span className="home-hero-title-accent mt-1 block text-accent-300"><span>Across Borders</span> <span aria-hidden="true" className="inline-block align-[0.02em] text-[0.72em]" style={{ background: "none", WebkitTextFillColor: "initial" }}>&#x1F30D;</span></span>
           </h1>
