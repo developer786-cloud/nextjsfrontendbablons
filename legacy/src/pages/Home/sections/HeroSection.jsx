@@ -57,7 +57,7 @@ const HeroSection = () => {
           </h1>
 
           <p className="home-hero-text mt-5 max-w-2xl text-[0.95rem] leading-6 text-white/90 sm:mt-7 sm:text-lg sm:leading-8">
-            Explore expertly curated international holidays, exclusive stays and seamless travel assistance for journeys worth remembering.
+            Explore international holidays, premium stays and hassle-free travel support — all in one place.
           </p>
 
           <div className="home-hero-actions mt-7 flex w-full flex-col justify-center gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:gap-4">
@@ -81,7 +81,7 @@ const HeroSection = () => {
             <span className="flex gap-1 text-accent-300" role="img" aria-label="Rated 4.9 out of 5 stars">
               {[1, 2, 3, 4, 5].map((star) => <FaStar key={star} aria-hidden="true" />)}
             </span>
-            <span><strong className="text-white">4.9/5</strong> Rated by 5,000+ Happy Travelers</span>
+            <span><strong className="text-white">4.9/5</strong> Rated by 1000+ Happy Travelers</span>
           </div>
         </div>
       </div>
