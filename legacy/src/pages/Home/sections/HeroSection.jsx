@@ -51,9 +51,9 @@ const HeroSection = () => {
             <span>International holidays from India</span>
           </div>
 
-          <h1 className="home-hero-title max-w-full font-display text-[clamp(2.3rem,9.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em] drop-shadow-[0_3px_20px_rgba(0,0,0,0.42)] sm:text-[clamp(3rem,8vw,6rem)] sm:leading-[0.98] sm:tracking-[-0.045em]">
+          <h1 className="home-hero-title max-w-full text-[clamp(2.3rem,9.5vw,3.5rem)] font-normal leading-[1.02] tracking-[-0.04em] drop-shadow-[0_3px_20px_rgba(0,0,0,0.42)] sm:text-[clamp(3rem,8vw,6rem)] sm:leading-[0.98] sm:tracking-[-0.045em]">
             <span className="home-hero-title-line block">Creating Memories</span>
-            <span className="home-hero-title-accent mt-1 block text-accent-300"><span>Across Borders</span> <span aria-hidden="true" className="inline-block align-[0.02em] text-[0.72em]" style={{ background: "none", WebkitTextFillColor: "initial" }}>&#x1F30D;</span></span>
+            <span className="home-hero-title-accent mt-1 block text-accent-300">Across Borders</span>
           </h1>
 
           <p className="home-hero-text mt-5 max-w-2xl text-[0.95rem] leading-6 text-white/90 sm:mt-7 sm:text-lg sm:leading-8">
@@ -81,7 +81,9 @@ const HeroSection = () => {
             <span className="flex gap-1 text-accent-300" role="img" aria-label="Rated 4.9 out of 5 stars">
               {[1, 2, 3, 4, 5].map((star) => <FaStar key={star} aria-hidden="true" />)}
             </span>
-            <span><strong className="text-white">4.9/5</strong> Rated by 1000+ Happy Travelers</span>
+            <span><strong className="text-white">4.9/5</strong> Rated by 1000
+            
+            + Happy Travelers</span>
           </div>
         </div>
       </div>

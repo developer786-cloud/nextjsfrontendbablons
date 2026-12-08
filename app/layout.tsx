@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, IM_Fell_English_SC, Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import brandLogo from "@/legacy/src/assets/logos/Bablons Logo.png";
 import "./globals.css";
@@ -7,6 +7,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"] });
 const heroDisplay = Cormorant_Garamond({ variable: "--font-hero-display", subsets: ["latin"], weight: ["500", "600", "700"] });
+const heroTestDisplay = IM_Fell_English_SC({ variable: "--font-hero-test-display", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bablonstravelent.com"),
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${heroDisplay.variable} h-full antialiased`}
+      className={`${inter.variable} ${playfair.variable} ${heroDisplay.variable} ${heroTestDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Script id="google-tag-manager" strategy="afterInteractive">

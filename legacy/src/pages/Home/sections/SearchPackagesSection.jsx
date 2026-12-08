@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FaArrowRight, FaSearch } from 'react-icons/fa'
 import { ROUTES } from '../../../constants/routes'
 
-const destinationHints = ['Andaman', 'Almaty Travel Package', 'Vietnam Package', 'Dubai Holiday Package']
+const destinationHints = ['Uzbekistan', 'Georgia', 'Almaty', 'Thailand', 'Vietnam', 'Dubai']
 
 const SearchPackagesSection = ({ className = '', trustItems = [] }) => {
   const navigate = useNavigate()
@@ -27,8 +27,8 @@ const SearchPackagesSection = ({ className = '', trustItems = [] }) => {
   }
 
   return (
-    <section className={`home-hero-search-wrap relative z-30 px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8 ${className}`}>
-      <div className="home-hero-search-row mx-auto flex w-full max-w-[58rem] flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+    <section className={`home-hero-search-wrap relative z-30 -mt-4 px-4 pb-8 sm:-mt-6 sm:px-6 sm:pb-10 lg:px-8 ${className}`}>
+      <div className="home-hero-search-row mx-auto flex w-full max-w-[58rem] flex-col items-stretch gap-3 sm:translate-x-3 sm:flex-row sm:items-center sm:gap-4">
         <form onSubmit={handleSearch} className="home-hero-destination-form flex h-[3.5rem] min-w-0 flex-1 items-center rounded-full bg-white p-1.5 pl-5 shadow-[0_16px_48px_rgba(5,25,55,0.28)] ring-1 ring-white/70 sm:h-[3.75rem] sm:pl-5">
           <label className="relative min-w-0 flex-1">
             <span className="sr-only">Search destinations</span>
