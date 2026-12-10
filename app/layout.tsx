@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, IM_Fell_English_SC, Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
-import brandLogo from "@/legacy/src/assets/logos/Bablons Logo.png";
+import brandLogo from "@/legacy/src/assets/icons/Bablons Logo old.png";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
