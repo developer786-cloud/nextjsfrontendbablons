@@ -1,5 +1,55 @@
 export const galleryImages = [
   {
+    title: 'Snowy Family Portrait by the Ornate Pavilion',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969943/Snowy_Family_Portrait_by_the_Ornate_Pavilion_psd0pg.webp',
+  },
+  {
+    title: 'Family Smiles on a Mountain Lake Dock',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969943/Family_Smiles_on_a_Mountain_Lake_Dock_g7og0z.webp',
+  },
+  {
+    title: 'Golden Bridge Family Snapshot',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969942/Golden_Bridge_Family_Snapshot_zgk0hm.webp',
+  },
+  {
+    title: 'Smiling Group Beneath a Mosaic Gateway',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969942/Smiling_Group_Beneath_a_Mosaic_Gateway_xyiuwt.webp',
+  },
+  {
+    title: 'Family Portrait at a Tiled Monument',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969942/Family_Portrait_at_a_Tiled_Monument_tp8t7g.webp',
+  },
+  {
+    title: 'Family Portrait at a Historic Bridge',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_Portrait_at_a_Historic_Bridge_plqq4x.webp',
+  },
+  {
+    title: 'Family Portrait at Registan Square',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_Portrait_at_Registan_Square_t9hmae.webp',
+  },
+  {
+    title: "Family at Kazakhstan's Shymbulak Mountain Pass",
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_at_Kazakhstan_s_Shymbulak_Mountain_Pass_qzc1dw.webp',
+  },
+  {
+    title: 'Family Group at the Turtle Rock Sculpture',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_Group_at_the_Turtle_Rock_Sculpture_yejduw.webp',
+  },
+  {
+    title: 'Turquoise Cliffside Boat Adventure',
+    location: 'Customer Moments',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Turquoise_Cliffside_Boat_Adventure_imxtpu.webp',
+  },
+  {
     title: 'Golden City Moments',
     location: 'Bablons Travel',
     src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1782808011/bablons-travel/destinations/epbjumeut9qapj3pxkos.jpg',

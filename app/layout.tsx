@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, IM_Fell_English_SC, Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
-import brandLogo from "@/legacy/src/assets/icons/Bablons Logo old.png";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
   description: "Book international tour packages from India with Bablons Travel & Entertainment. Customized holidays, visa assistance, hotels, and guided travel planning.",
   category: "travel",
   applicationName: "Bablons Travel & Entertainment",
-  icons: { icon: brandLogo.src, shortcut: brandLogo.src, apple: brandLogo.src },
+  icons: { icon: "/icon.png", shortcut: "/icon.png", apple: "/icon.png" },
   referrer: "strict-origin-when-cross-origin",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   alternates: { canonical: "/" },
@@ -46,7 +45,7 @@ const travelAgencySchema = {
   "@id": "https://bablonstravelent.com/#travelagency",
   name: "Bablons Travel & Entertainment",
   url: "https://bablonstravelent.com/",
-  logo: `https://bablonstravelent.com${brandLogo.src}`,
+  logo: "https://bablonstravelent.com/icon.png",
   image: "https://bablonstravelent.com/og-image.jpg",
   description: "Bablons Travel & Entertainment provides international tour packages, customized holidays, visa assistance, flights, hotels, honeymoon packages, family vacations, group tours, and luxury travel planning from India.",
   telephone: "+91-9810212399",

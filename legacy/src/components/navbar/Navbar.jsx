@@ -257,7 +257,7 @@ const Navbar = () => {
                       to={link.path}
                       end={link.path === ROUTES.HOME}
                       className={({ isActive }) =>
-                        `site-nav-link group/nav relative flex min-w-0 items-center justify-center gap-1 rounded-full px-2 py-2.5 text-center text-[0.68rem] font-bold tracking-[0.01em] transition hover:bg-sand-50 xl:px-2.5 xl:text-[0.72rem] ${isActive ? 'bg-primary-50 text-primary-900' : 'text-dark-800 hover:text-secondary-700'
+                        `site-nav-link group/nav relative flex min-w-0 items-center justify-center gap-1 rounded-full px-2 py-2.5 text-center text-[0.76rem] font-bold tracking-[0.01em] transition hover:bg-sand-50 xl:px-2.5 xl:text-[0.82rem] ${isActive ? 'bg-primary-50 text-primary-900' : 'text-dark-800 hover:text-secondary-700'
                         }`
                       }
                     >
