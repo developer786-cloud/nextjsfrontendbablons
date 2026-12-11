@@ -2,52 +2,52 @@ export const galleryImages = [
   {
     title: 'Snowy Family Portrait by the Ornate Pavilion',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969943/Snowy_Family_Portrait_by_the_Ornate_Pavilion_psd0pg.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986407/Gallrey_Image_9_tch4wz.webp',
   },
   {
     title: 'Family Smiles on a Mountain Lake Dock',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969943/Family_Smiles_on_a_Mountain_Lake_Dock_g7og0z.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986389/Gallrey_Page_Image_1_o7pqko.webp',
   },
   {
     title: 'Golden Bridge Family Snapshot',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969942/Golden_Bridge_Family_Snapshot_zgk0hm.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986407/Gallrey_image_8_fg7ef3.webp',
   },
   {
     title: 'Smiling Group Beneath a Mosaic Gateway',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969942/Smiling_Group_Beneath_a_Mosaic_Gateway_xyiuwt.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986409/Gallrey_Image_7_ab4xky.webp',
   },
   {
     title: 'Family Portrait at a Tiled Monument',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969942/Family_Portrait_at_a_Tiled_Monument_tp8t7g.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986407/Gallrey_image_6_dswpm3.webp',
   },
   {
     title: 'Family Portrait at a Historic Bridge',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_Portrait_at_a_Historic_Bridge_plqq4x.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986501/Image_5_vetcta.webp',
   },
   {
     title: 'Family Portrait at Registan Square',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_Portrait_at_Registan_Square_t9hmae.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986407/Gallrey_page_image_4_suerag.webp',
   },
   {
     title: "Family at Kazakhstan's Shymbulak Mountain Pass",
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_at_Kazakhstan_s_Shymbulak_Mountain_Pass_qzc1dw.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986407/Galrey_page_4_tsp4za.webp',
   },
   {
     title: 'Family Group at the Turtle Rock Sculpture',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Family_Group_at_the_Turtle_Rock_Sculpture_yejduw.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986389/Gallrey_Image_2_bndohd.webp',
   },
   {
     title: 'Turquoise Cliffside Boat Adventure',
     location: 'Customer Moments',
-    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796969941/Turquoise_Cliffside_Boat_Adventure_imxtpu.webp',
+    src: 'https://res.cloudinary.com/docgnkjn9/image/upload/v1796986389/Gallrey_page_image_3_vgyaaa.webp',
   },
   {
     title: 'Golden City Moments',
